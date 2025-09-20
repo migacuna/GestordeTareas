@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Tarea</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Editar Tarea</h2>
+        <form th:action="@{/tarea/update/{id}(id=${tarea.id})}" method="post">
+            <div>
+                <label for="title">Título:</label>
+                <input type="text" id="titulo" name="titulo" th:value="${tarea.titulo}" required>
+            </div>
+            <div>
+                <label for="description">Descripción:</label>
+                <textarea id="descripcion" name="descripcion" th:text="${tarea.descripcion}"></textarea>
+            </div>
+            <div>
+                <label for="dueDate">Fecha de Vencimiento:</label>
+                <input type="date" id="dueDate" name="dueDate" th:value="${tarea.dueDate}">
+            </div>
+            <div>
+                <label for="completed">Completada:</label>
+                <input type="checkbox" id="completada" name="completada" th:checked="${tarea.completada}">
+            </div>
+            <div>
+                <label for="categories">Categorías (separadas por comas):</label>
+                <input type="text" id="categorias" name="categorias" th:value="${currentCategories}">
+            </div>
+            <div>
+                <button type="submit">Actualizar Tarea</button>
+                <a th:href="@{/tarea}" class="button cancel-button">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

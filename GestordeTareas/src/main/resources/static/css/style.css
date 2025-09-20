@@ -1,0 +1,159 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+.container {
+    max-width: 800px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+h2, h3 {
+    color: #0056b3;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+form div {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="date"],
+textarea {
+    width: calc(100% - 22px);
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+input[type="checkbox"] {
+    margin-top: 10px;
+}
+
+button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.error-message {
+    color: #dc3545;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.success-message {
+    color: #28a745;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+p {
+    text-align: center;
+	color:rgb(255, 128, 64);
+}
+
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.task-list {
+    margin-top: 30px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.task-item {
+    background: #f9f9f9;
+    border: 1px solid #eee;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.task-item h4 {
+    margin-top: 0;
+    color: #0056b3;
+}
+
+.task-actions a {
+    margin-right: 10px;
+    background-color: #6c757d;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 3px;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.task-actions a:hover {
+    background-color: #5a6268;
+    text-decoration: none;
+}
+
+.task-actions a:first-of-type {
+    background-color: #ffc107;
+    color: #333;
+}
+
+.task-actions a:first-of-type:hover {
+    background-color: #e0a800;
+}
+
+.task-actions a:last-of-type {
+    background-color: #dc3545;
+}
+
+.task-actions a:last-of-type:hover {
+    background-color: #c82333;
+}
+
+.completed-task {
+    background-color: #e6ffe6; /* Verde claro para tareas completadas */
+    border-left: 5px solid #28a745;
+    opacity: 0.8;
+}
+
+.cancel-button {
+    background-color: #6c757d;
+    margin-left: 10px;
+}
+.cancel-button:hover {
+    background-color: #5a6268;
+}

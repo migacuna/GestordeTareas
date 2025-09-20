@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Tareas</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+		<p><strong> Bienvenido: </strong> <u><span th:text="${username}">Usuario</span></u></p>  
+		
+        <h2>Mis Tareas</h2>
+
+        <form th:action="@{/logout}" method="post" style="float: right;">
+            <button type="submit">Cerrar Sesión</button>
+        </form>
+
+        <h3>Añadir Nueva Tarea</h3>
+        <form th:action="@{/tarea}" method="post" class="add-task-form">
+            <div>
+                <label for="titulo">Título:</label>
+                <input type="text" id="titulo" name="titulo" required>
+            </div>
+            <div>
+                <label for="descripcion">Descripción:</label>
+                <textarea id="descripcion" name="descripcion"></textarea>
+            </div>
+            <div>
+                <label for="dueDate">Fecha de Vencimiento:</label>
+                <input type="date" id="dueDate" name="dueDate">
+            </div>
+			<div>
+			    <label for="categoria">Categoría:</label>
+			    <select id="categoria" name="categoria" required>
+			            <option value="">Seleccione una categoría</option>
+			            <option th:each="categoria : ${allCategorias}" 
+			                    th:value="${categoria.name}" 
+			                    th:text="${categoria.name}">Categoría de Ejemplo</option>
+			    </select>
+			</div>
+            <div>
+                <button type="submit">Añadir Tarea</button>
+            </div>
+        </form>
+
+        <h3>Tareas Actuales</h3>
+        <div th:if="${tareas.isEmpty()}">
+            <p>¡Aún no hay tareas! Añade una arriba.</p>
+        </div>
+        <div th:unless="${tareas.isEmpty()}" class="task-list">
+            <div th:each="tarea : ${tareas}" class="task-item" th:classappend="${tarea.completada ? 'completed-task' : ''}">
+                <h4 th:text="${tarea.titulo}">Título de la Tarea</h4>
+                <p th:text="${tarea.descripcion}">Descripción de la Tarea</p>
+                <p>Fecha de Vencimiento: <span th:text="${tarea.dueDate}"></span></p>
+				<p>Categorías: 
+				      <span th:each="categoria, iterStat : ${tarea.categorias}">
+			          <span th:text="${categoria.name} + (${iterStat.last} ? '' : ', ')"></span>
+			          </span>
+				</p>
+				<p>Estado: <span th:text="${tarea.completada ? 'Completada' : 'Pendiente'}"></span></p>
+                <div class="task-actions">
+                    <a th:href="@{/tarea/edit/{id}(id=${tarea.id})}">Editar</a>
+                    <a th:href="@{/tarea/delete/{id}(id=${tarea.id})}" onclick="return confirm('¿Estás seguro de que quieres eliminar esta tarea?');">Eliminar</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
